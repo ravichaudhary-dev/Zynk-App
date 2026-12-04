@@ -12,7 +12,7 @@
   <meta property="og:title" content="Zynk — Next-Gen Quantum-Secure Communication" />
   <meta property="og:description" data-meta-version content="Zero central telemetry. Pure client-side control. Download Zynk v1.1.0 APK for Android 8.0+." />
   <meta property="og:image" content="assets/zynk-logo.png" />
-  <meta property="og:url" content="https://ravichaudhary-dev.github.io/Zynk-App-/" />
+  <meta property="og:url" content="https://ravichaudhary-dev.github.io/Zynk-App/" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary" />
@@ -279,7 +279,7 @@
           <span class="relative z-10 hidden items-center justify-center gap-3" data-btn-done>
             <i data-lucide="check-circle-2" class="w-5 h-5"></i>
             <span>Download Started</span>
-            <span data-apk-filename class="text-xs px-2 py-0.5 rounded bg-black/20 text-black font-medium">app-release.apk</span>
+            <span data-apk-filename class="text-xs px-2 py-0.5 rounded bg-black/20 text-black font-medium">Zynk.v1.1.0.apk</span>
           </span>
         </button>
 
@@ -603,7 +603,7 @@
     <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <p>© 2026 Zynk Inc. All rights reserved.</p>
       <div class="flex items-center gap-6">
-        <a data-releases-link href="https://github.com/ravichaudhary-dev/Zynk-App-/releases" target="_blank" rel="noopener noreferrer" class="hover:text-gray-300 transition">Changelog</a>
+        <a data-releases-link href="https://github.com/ravichaudhary-dev/Zynk-App/releases" target="_blank" rel="noopener noreferrer" class="hover:text-gray-300 transition">Changelog</a>
         <button type="button" data-open-modal="privacy-modal" class="hover:text-gray-300 transition cursor-pointer">Privacy Policy</button>
         <button type="button" data-open-modal="terms-modal" class="hover:text-gray-300 transition cursor-pointer">Terms of Service</button>
       </div>
@@ -628,7 +628,7 @@
         <i data-lucide="qr-code" class="w-5 h-5"></i>
       </div>
       <h3 id="qr-modal-title" class="text-lg font-bold text-white">Download on Your Phone</h3>
-      <p class="text-xs text-gray-400 mt-1">Scan with your Android camera to download <span data-apk-filename class="text-gray-200 font-medium">app-release.apk</span></p>
+      <p class="text-xs text-gray-400 mt-1">Scan with your Android camera to download <span data-apk-filename class="text-gray-200 font-medium">Zynk.v1.1.0.apk</span></p>
 
       <div id="qr-code-container" class="my-5 mx-auto w-48 h-48 rounded-2xl bg-white p-3 flex items-center justify-center shadow-lg"></div>
 
@@ -696,13 +696,13 @@
       // =========================================================================
       const GITHUB_CONFIG = {
         OWNER: "ravichaudhary-dev", // <-- Apna GitHub username daalein (OWNER)
-        REPO: "Zynk-App-",          // <-- Apna GitHub repository name daalein (REPO)
+        REPO: "Zynk-App",           // <-- Apna GitHub repository name daalein (REPO)
 
         // Fallback values (Agar GitHub API slow ho, offline ho, ya rate-limit aaye)
         FALLBACK_VERSION: "1.1.0",
         FALLBACK_SIZE: "345 MB",
-        FALLBACK_FILENAME: "app-release.apk",
-        FALLBACK_URL: "https://github.com/ravichaudhary-dev/Zynk-App-/releases/download/v1.1.0/app-release.apk"
+        FALLBACK_FILENAME: "Zynk.v1.1.0.apk",
+        FALLBACK_URL: "https://github.com/ravichaudhary-dev/Zynk-App/releases/download/v1.1.0/Zynk.v1.1.0.apk"
       };
 
       const API_URL = `https://api.github.com/repos/${GITHUB_CONFIG.OWNER}/${GITHUB_CONFIG.REPO}/releases/latest`;
