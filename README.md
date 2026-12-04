@@ -6,11 +6,11 @@
 
 Zero-latency messaging, autonomous voicemail audio drops, offline translation, and peer-to-peer security built from the ground up.
 
-[![Official Website](https://img.shields.io/badge/Website-Zynk%20Official-00D2A0?style=for-the-badge)](https://ravichaudhary-dev.github.io/Zynk-App/)
-[![Version](https://img.shields.io/badge/Build-v1.0%20Official-1E293B?style=for-the-badge)](https://ravichaudhary-dev.github.io/Zynk-App/)
-[![Platform](https://img.shields.io/badge/Platform-Android%208.0+-3DDC84?style=for-the-badge)](https://ravichaudhary-dev.github.io/Zynk-App/)
+[![Official Website](https://img.shields.io/badge/Website-Zynk%20Official-00D2A0?style=for-the-badge)](https://ravichaudhary-dev.github.io/Zynk-App-/)
+[![Version](https://img.shields.io/badge/Build-v1.1.0%20Official-1E293B?style=for-the-badge)](https://ravichaudhary-dev.github.io/Zynk-App-/)
+[![Platform](https://img.shields.io/badge/Platform-Android%208.0+-3DDC84?style=for-the-badge)](https://ravichaudhary-dev.github.io/Zynk-App-/)
 
-[Website](https://ravichaudhary-dev.github.io/Zynk-App/) • [Changelog](https://ravichaudhary-dev.github.io/Zynk-App/#changelog) • [Privacy Policy](https://ravichaudhary-dev.github.io/Zynk-App/#privacy) • [Terms of Service](https://ravichaudhary-dev.github.io/Zynk-App/#terms)
+[Website](https://ravichaudhary-dev.github.io/Zynk-App-/) • [Changelog](https://ravichaudhary-dev.github.io/Zynk-App-/#changelog) • [Privacy Policy](https://ravichaudhary-dev.github.io/Zynk-App-/#privacy) • [Terms of Service](https://ravichaudhary-dev.github.io/Zynk-App-/#terms)
 
 </div>
 
@@ -34,13 +34,13 @@ Zero-latency messaging, autonomous voicemail audio drops, offline translation, a
 
 ## Download & Installation
 
-- **Build:** Version 1.0 (Official Build)
+- **Build:** Version 1.1.0 (Official Build)
 - **Package Size:** `345 MB` APK
 - **Compatibility:** Android `8.0+` (Verified Safe Binary)
 
 ### Android Setup Steps
 
-1. **Download the APK:** Get the official build from the [Zynk Official Website](https://ravichaudhary-dev.github.io/Zynk-App/).
+1. **Download the APK:** Get the official build from the [Zynk Official Website](https://ravichaudhary-dev.github.io/Zynk-App-/).
 2. **Enable Unknown Sources:** Allow **Install unknown apps** for your browser in Android **Settings** when prompted.
 3. **Verify & Start:** Launch **Zynk**, complete device verification, and start private messaging.
 
@@ -48,10 +48,10 @@ Zero-latency messaging, autonomous voicemail audio drops, offline translation, a
 
 ## Policies & Resources
 
-- [Official Website](https://ravichaudhary-dev.github.io/Zynk-App/)
-- [Changelog](https://ravichaudhary-dev.github.io/Zynk-App/#changelog)
-- [Privacy Policy](https://ravichaudhary-dev.github.io/Zynk-App/#privacy)
-- [Terms of Service](https://ravichaudhary-dev.github.io/Zynk-App/#terms)
+- [Official Website](https://ravichaudhary-dev.github.io/Zynk-App-/)
+- [Changelog](https://ravichaudhary-dev.github.io/Zynk-App-/#changelog)
+- [Privacy Policy](https://ravichaudhary-dev.github.io/Zynk-App-/#privacy)
+- [Terms of Service](https://ravichaudhary-dev.github.io/Zynk-App-/#terms)
 
 ---
 
