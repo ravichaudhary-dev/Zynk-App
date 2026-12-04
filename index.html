@@ -954,3 +954,189 @@
           const elapsed = now - startTime;
           const rawProgress = Math.min(elapsed / ANIMATION_DURATION_MS, 1);
           const eased = 1 - Math.pow(1 - rawProgress, 3);
+          const percent = Math.round(eased * 100);
+
+          downloadButtons.forEach((btn) => setButtonState(btn, "loading", percent));
+
+          if (rawProgress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            downloadButtons.forEach((btn) => setButtonState(btn, "done", 100));
+
+            resetTimer = setTimeout(() => {
+              downloadButtons.forEach((btn) => setButtonState(btn, "idle", 0));
+              isDownloading = false;
+            }, RESET_DELAY_MS);
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      downloadButtons.forEach((btn) => {
+        btn.addEventListener("click", handleDownloadClick);
+      });
+
+      // 2. Interactive App Preview Tabs
+      const previewTabs = Array.from(document.querySelectorAll("[data-preview-tab]"));
+      const previewPanels = Array.from(document.querySelectorAll("[data-preview-panel]"));
+
+      previewTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.previewTab;
+
+          previewTabs.forEach((item) => {
+            const active = item.dataset.previewTab === target;
+            item.setAttribute("aria-selected", String(active));
+            item.classList.toggle("border-cyan-500/40", active);
+            item.classList.toggle("bg-cyan-500/10", active);
+            item.classList.toggle("border-[#1E2333]", !active);
+            item.classList.toggle("bg-[#0B0E14]/60", !active);
+          });
+
+          previewPanels.forEach((panel) => {
+            panel.classList.toggle("hidden", panel.dataset.previewPanel !== target);
+          });
+        });
+      });
+
+      // 3. Modals (QR Code, Privacy Policy, Terms of Service)
+      const qrContainer = document.getElementById("qr-code-container");
+      let qrGenerated = false;
+
+      function renderQrCode() {
+        if (qrGenerated || !qrContainer) return;
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData(currentRelease.downloadUrl);
+          qr.make();
+          qrContainer.innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
+          const svg = qrContainer.querySelector("svg");
+          if (svg) {
+            svg.setAttribute("class", "w-full h-full");
+          }
+          qrGenerated = true;
+        } else {
+          qrContainer.innerHTML =
+            '<p class="text-xs text-gray-700 px-3">QR generator unavailable offline. Use the Copy Link button below.</p>';
+        }
+      }
+
+      function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        if (modalId === "qr-modal") renderQrCode();
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll("[role='dialog']").forEach((modal) => {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        });
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-open-modal]").forEach((trigger) => {
+        trigger.addEventListener("click", () => openModal(trigger.dataset.openModal));
+      });
+
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", closeAllModals);
+      });
+
+      document.querySelectorAll("[role='dialog']").forEach((modal) => {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeAllModals();
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAllModals();
+      });
+
+      // 4. Copy Direct APK Link in QR Modal
+      const copyBtn = document.getElementById("copy-apk-link-btn");
+      const copyText = document.getElementById("copy-apk-link-text");
+      if (copyBtn && copyText) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(currentRelease.downloadUrl);
+            copyText.textContent = "Link Copied!";
+            setTimeout(() => {
+              copyText.textContent = "Copy Direct APK Link";
+            }, 2000);
+          } catch {
+            copyText.textContent = "Copy failed — use Download button";
+          }
+        });
+      }
+
+      // 5. Smooth Scroll Reveal & Scroll Progress Bar
+      const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
+      const scrollProgressBar = document.getElementById("scroll-progress-bar");
+      const siteHeader = document.getElementById("site-header");
+
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px",
+          }
+        );
+
+        revealEls.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.95) {
+            el.classList.add("is-visible");
+          } else {
+            revealObserver.observe(el);
+          }
+        });
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      let scrollRafPending = false;
+      function updateScrollUI() {
+        scrollRafPending = false;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollProgressBar && maxScroll > 0) {
+          const pct = Math.min(Math.max((scrollTop / maxScroll) * 100, 0), 100);
+          scrollProgressBar.style.width = pct.toFixed(2) + "%";
+        }
+        if (siteHeader) {
+          siteHeader.classList.toggle("shadow-lg", scrollTop > 12);
+          siteHeader.classList.toggle("shadow-black/30", scrollTop > 12);
+        }
+      }
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!scrollRafPending) {
+            scrollRafPending = true;
+            requestAnimationFrame(updateScrollUI);
+          }
+        },
+        { passive: true }
+      );
+      updateScrollUI();
+
+      // Start syncing latest release from GitHub API
+      syncLatestGitHubRelease();
+    })();
+  </script>
+</body>
+</html>
