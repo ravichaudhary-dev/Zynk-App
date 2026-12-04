@@ -10,7 +10,7 @@
   <!-- Open Graph / Social Share -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Zynk — Next-Gen Quantum-Secure Communication" />
-  <meta property="og:description" content="Zero central telemetry. Pure client-side control. Download Zynk v1.1.0 APK for Android 8.0+." />
+  <meta property="og:description" data-meta-version content="Zero central telemetry. Pure client-side control. Download Zynk v1.1.0 APK for Android 8.0+." />
   <meta property="og:image" content="assets/zynk-logo.png" />
   <meta property="og:url" content="https://ravichaudhary-dev.github.io/Zynk-App-/" />
 
@@ -223,7 +223,7 @@
           <span class="download-progress-bar-bottom opacity-0" data-progress-bar></span>
           <span class="relative z-10 inline-flex items-center gap-2" data-btn-idle>
             <i data-lucide="download" class="w-4 h-4"></i>
-            <span>Download v1.1.0</span>
+            <span>Download <span data-app-version="v">v1.1.0</span></span>
           </span>
           <span class="relative z-10 hidden items-center gap-2" data-btn-loading>
             <i data-lucide="loader-2" class="w-4 h-4 animate-spin-smooth"></i>
@@ -243,7 +243,7 @@
     <!-- HERO SECTION -->
     <section class="max-w-5xl mx-auto px-6 pt-20 pb-14 text-center">
       <div class="hero-motion inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-emerald-400 text-xs font-semibold uppercase tracking-widest mb-6" style="--hero-delay: 0ms">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Version 1.1.0 (Official Build) Available
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Version <span data-app-version="plain">1.1.0</span> (Official Build) Available
       </div>
 
       <h1 class="hero-motion text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight max-w-4xl mx-auto" style="--hero-delay: 90ms">
@@ -269,7 +269,7 @@
           <span class="relative z-10 inline-flex items-center justify-center gap-3" data-btn-idle>
             <i data-lucide="download" class="w-5 h-5"></i>
             <span>Download Zynk APK</span>
-            <span class="text-xs px-2 py-0.5 rounded bg-black/20 text-black font-medium">345 MB</span>
+            <span data-apk-size class="text-xs px-2 py-0.5 rounded bg-black/20 text-black font-medium">345 MB</span>
           </span>
           <span class="relative z-10 hidden items-center justify-center gap-3" data-btn-loading>
             <i data-lucide="loader-2" class="w-5 h-5 animate-spin-smooth"></i>
@@ -279,7 +279,7 @@
           <span class="relative z-10 hidden items-center justify-center gap-3" data-btn-done>
             <i data-lucide="check-circle-2" class="w-5 h-5"></i>
             <span>Download Started</span>
-            <span class="text-xs px-2 py-0.5 rounded bg-black/20 text-black font-medium">app-release.apk</span>
+            <span data-apk-filename class="text-xs px-2 py-0.5 rounded bg-black/20 text-black font-medium">app-release.apk</span>
           </span>
         </button>
 
@@ -309,7 +309,7 @@
               <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Interactive App Preview
             </div>
             <h2 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
-              Built for Zero-Trace Speed &amp; Control
+              Built for Zero-Trace Speed & Control
             </h2>
             <p class="text-gray-400 text-sm leading-relaxed">
               Explore how Zynk protects every conversation on-device without cloud tracking or metadata leaks.
@@ -349,7 +349,7 @@
                   <i data-lucide="fingerprint" class="w-4 h-4 text-teal-400"></i>
                   <span>Biometric Shield</span>
                 </div>
-                <p class="text-xs text-gray-400 mt-1">App &amp; switcher privacy lock</p>
+                <p class="text-xs text-gray-400 mt-1">App & switcher privacy lock</p>
               </button>
 
               <button type="button"
@@ -540,7 +540,7 @@
 
           <div data-reveal style="--reveal-delay: 280ms" class="space-y-3">
             <div class="w-9 h-9 rounded-full bg-teal-500/20 text-teal-400 font-bold flex items-center justify-center text-sm mx-auto sm:mx-0">3</div>
-            <h4 class="font-semibold text-white">Open &amp; Communicate</h4>
+            <h4 class="font-semibold text-white">Open & Communicate</h4>
             <p class="text-gray-400 text-xs leading-relaxed">Launch Zynk, verify your device, and enjoy zero-trace private conversations.</p>
           </div>
         </div>
@@ -551,7 +551,7 @@
     <section id="faq" class="max-w-4xl mx-auto px-6 py-12 pb-20">
       <div data-reveal class="text-center mb-8">
         <h2 class="text-2xl font-bold text-white">Frequently Asked Questions</h2>
-        <p class="text-gray-400 text-sm mt-2">Quick answers before you install v1.1.0</p>
+        <p class="text-gray-400 text-sm mt-2">Quick answers before you install <span data-app-version="v">v1.1.0</span></p>
       </div>
 
       <div class="space-y-3">
@@ -591,7 +591,7 @@
             <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-gray-400 transition-transform duration-200 shrink-0"></i>
           </summary>
           <p class="mt-3 text-xs sm:text-sm text-gray-400 leading-relaxed">
-            Zynk v1.1.0 (345 MB) supports Android 8.0 (Oreo) and newer devices. Future updates are published on the official GitHub Releases page.
+            Zynk <span data-app-version="v">v1.1.0</span> (<span data-apk-size>345 MB</span>) supports Android 8.0 (Oreo) and newer devices. Future updates are published on the official GitHub Releases page.
           </p>
         </details>
       </div>
@@ -603,7 +603,7 @@
     <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <p>© 2026 Zynk Inc. All rights reserved.</p>
       <div class="flex items-center gap-6">
-        <a href="https://github.com/ravichaudhary-dev/Zynk-App-/releases" target="_blank" rel="noopener noreferrer" class="hover:text-gray-300 transition">Changelog</a>
+        <a data-releases-link href="https://github.com/ravichaudhary-dev/Zynk-App-/releases" target="_blank" rel="noopener noreferrer" class="hover:text-gray-300 transition">Changelog</a>
         <button type="button" data-open-modal="privacy-modal" class="hover:text-gray-300 transition cursor-pointer">Privacy Policy</button>
         <button type="button" data-open-modal="terms-modal" class="hover:text-gray-300 transition cursor-pointer">Terms of Service</button>
       </div>
@@ -628,7 +628,7 @@
         <i data-lucide="qr-code" class="w-5 h-5"></i>
       </div>
       <h3 id="qr-modal-title" class="text-lg font-bold text-white">Download on Your Phone</h3>
-      <p class="text-xs text-gray-400 mt-1">Scan with your Android camera to download <span class="text-gray-200 font-medium">app-release.apk</span></p>
+      <p class="text-xs text-gray-400 mt-1">Scan with your Android camera to download <span data-apk-filename class="text-gray-200 font-medium">app-release.apk</span></p>
 
       <div id="qr-code-container" class="my-5 mx-auto w-48 h-48 rounded-2xl bg-white p-3 flex items-center justify-center shadow-lg"></div>
 
@@ -680,9 +680,9 @@
 
       <h3 id="terms-modal-title" class="text-xl font-bold text-white mb-3">Terms of Service</h3>
       <div class="space-y-3 text-xs sm:text-sm text-gray-400 leading-relaxed">
-        <p><strong class="text-gray-200">Official Build Usage:</strong> Zynk v1.1.0 is provided for personal and lawful peer-to-peer communication on Android 8.0+ devices.</p>
+        <p><strong class="text-gray-200">Official Build Usage:</strong> Zynk <span data-app-version="v">v1.1.0</span> is provided for personal and lawful peer-to-peer communication on Android 8.0+ devices.</p>
         <p><strong class="text-gray-200">Client Responsibility:</strong> Because Zynk operates without central account recovery servers, you are responsible for maintaining access to your device and local backups.</p>
-        <p><strong class="text-gray-200">Updates &amp; Releases:</strong> New builds, fixes, and release notes are published exclusively on the official GitHub Releases repository.</p>
+        <p><strong class="text-gray-200">Updates & Releases:</strong> New builds, fixes, and release notes are published exclusively on the official GitHub Releases repository.</p>
       </div>
     </div>
   </div>
@@ -691,10 +691,171 @@
     lucide.createIcons();
 
     (function () {
-      const APK_URL = "https://github.com/ravichaudhary-dev/Zynk-App-/releases/download/v1.1.0/app-release.apk";
-      const APK_FILENAME = "app-release.apk";
+      // =========================================================================
+      // GITHUB REPOSITORY CONFIGURATION (Yahan apna OWNER aur REPO check karein)
+      // =========================================================================
+      const GITHUB_CONFIG = {
+        OWNER: "ravichaudhary-dev", // <-- Apna GitHub username daalein (OWNER)
+        REPO: "Zynk-App-",          // <-- Apna GitHub repository name daalein (REPO)
+
+        // Fallback values (Agar GitHub API slow ho, offline ho, ya rate-limit aaye)
+        FALLBACK_VERSION: "1.1.0",
+        FALLBACK_SIZE: "345 MB",
+        FALLBACK_FILENAME: "app-release.apk",
+        FALLBACK_URL: "https://github.com/ravichaudhary-dev/Zynk-App-/releases/download/v1.1.0/app-release.apk"
+      };
+
+      const API_URL = `https://api.github.com/repos/${GITHUB_CONFIG.OWNER}/${GITHUB_CONFIG.REPO}/releases/latest`;
+      const RELEASES_PAGE_URL = `https://github.com/${GITHUB_CONFIG.OWNER}/${GITHUB_CONFIG.REPO}/releases`;
+      const CACHE_KEY = `zynk_latest_release_${GITHUB_CONFIG.OWNER}_${GITHUB_CONFIG.REPO}`;
+      const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes cache (rate-limit protection)
+
+      // Active release state (initially fallback values, auto-updated from GitHub API)
+      let currentRelease = {
+        versionPlain: GITHUB_CONFIG.FALLBACK_VERSION,
+        versionV: `v${GITHUB_CONFIG.FALLBACK_VERSION}`,
+        downloadUrl: GITHUB_CONFIG.FALLBACK_URL,
+        fileName: GITHUB_CONFIG.FALLBACK_FILENAME,
+        fileSize: GITHUB_CONFIG.FALLBACK_SIZE
+      };
+
       const ANIMATION_DURATION_MS = 2000;
       const RESET_DELAY_MS = 2800;
+
+      // Helper: Format asset bytes to MB (e.g. "345 MB" or "42.5 MB")
+      function formatBytesToMB(bytes) {
+        if (!bytes || typeof bytes !== "number" || bytes <= 0) {
+          return GITHUB_CONFIG.FALLBACK_SIZE;
+        }
+        const mb = bytes / (1024 * 1024);
+        return mb >= 100 ? `${Math.round(mb)} MB` : `${mb.toFixed(1)} MB`;
+      }
+
+      // Helper: Normalize tag_name ("v1.2.0" or "1.2.0" -> plain: "1.2.0", withV: "v1.2.0")
+      function normalizeVersion(tagName) {
+        const clean = String(tagName || GITHUB_CONFIG.FALLBACK_VERSION).trim();
+        const plain = clean.replace(/^v/i, "");
+        return {
+          plain,
+          withV: `v${plain}`
+        };
+      }
+
+      // Helper: Apply fetched release data across the entire DOM
+      function applyReleaseToDOM(releaseData) {
+        currentRelease = releaseData;
+
+        // 1. Update all version texts ([data-app-version="v"] -> v1.2.0, [data-app-version="plain"] -> 1.2.0)
+        document.querySelectorAll("[data-app-version]").forEach((el) => {
+          const mode = el.getAttribute("data-app-version");
+          el.textContent = mode === "plain" ? releaseData.versionPlain : releaseData.versionV;
+        });
+
+        // 2. Update all APK size badges & texts
+        document.querySelectorAll("[data-apk-size]").forEach((el) => {
+          el.textContent = releaseData.fileSize;
+        });
+
+        // 3. Update all APK filename badges (Hero done state & QR modal)
+        document.querySelectorAll("[data-apk-filename]").forEach((el) => {
+          el.textContent = releaseData.fileName;
+        });
+
+        // 4. Update download buttons' aria-labels & hrefs
+        document.querySelectorAll("[data-apk-download]").forEach((btn) => {
+          if (btn.tagName === "A") {
+            btn.setAttribute("href", releaseData.downloadUrl);
+          }
+          if (btn.dataset.variant === "hero") {
+            btn.setAttribute("aria-label", `Download Zynk APK (${releaseData.fileSize})`);
+          } else {
+            btn.setAttribute("aria-label", `Download Zynk APK ${releaseData.versionV}`);
+          }
+        });
+
+        // 5. Update Open Graph description meta tag
+        const ogDesc = document.querySelector('meta[property="og:description"][data-meta-version]');
+        if (ogDesc) {
+          ogDesc.setAttribute(
+            "content",
+            `Zero central telemetry. Pure client-side control. Download Zynk ${releaseData.versionV} APK for Android 8.0+.`
+          );
+        }
+
+        // 6. Update Changelog link if OWNER/REPO was customized
+        document.querySelectorAll("[data-releases-link]").forEach((link) => {
+          link.setAttribute("href", RELEASES_PAGE_URL);
+        });
+
+        // 7. Re-render QR code with latest APK URL (if QR modal was already opened or on next open)
+        qrGenerated = false;
+        const qrModal = document.getElementById("qr-modal");
+        if (qrModal && !qrModal.classList.contains("hidden")) {
+          renderQrCode();
+        }
+      }
+
+      // Fetch latest GitHub release safely with timeout & sessionStorage cache
+      async function syncLatestGitHubRelease() {
+        try {
+          const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (Date.now() - cached.timestamp < CACHE_TTL_MS && cached.data) {
+              applyReleaseToDOM(cached.data);
+              return;
+            }
+          }
+        } catch (_) {
+          // Ignore sessionStorage restrictions
+        }
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 6000);
+
+        try {
+          const response = await fetch(API_URL, {
+            headers: { Accept: "application/vnd.github+json" },
+            signal: controller.signal
+          });
+
+          clearTimeout(timeoutId);
+
+          if (!response.ok) {
+            throw new Error(`GitHub API returned ${response.status}`);
+          }
+
+          const release = await response.json();
+          const { plain, withV } = normalizeVersion(release.tag_name);
+
+          // Find the .apk asset in release assets
+          const assets = Array.isArray(release.assets) ? release.assets : [];
+          const apkAsset = assets.find(
+            (asset) => typeof asset.name === "string" && asset.name.toLowerCase().endsWith(".apk")
+          );
+
+          const releaseData = {
+            versionPlain: plain,
+            versionV: withV,
+            downloadUrl: apkAsset ? apkAsset.browser_download_url : (release.html_url || RELEASES_PAGE_URL),
+            fileName: apkAsset ? apkAsset.name : GITHUB_CONFIG.FALLBACK_FILENAME,
+            fileSize: apkAsset ? formatBytesToMB(apkAsset.size) : GITHUB_CONFIG.FALLBACK_SIZE
+          };
+
+          applyReleaseToDOM(releaseData);
+
+          try {
+            sessionStorage.setItem(
+              CACHE_KEY,
+              JSON.stringify({ timestamp: Date.now(), data: releaseData })
+            );
+          } catch (_) {}
+        } catch (err) {
+          clearTimeout(timeoutId);
+          // Fallback values in HTML remain untouched and safe
+          console.warn("[Zynk Release Sync] Using fallback HTML values:", err.message);
+        }
+      }
 
       // 1. Same-page APK download with synchronized button progress animation
       const downloadButtons = Array.from(document.querySelectorAll("[data-apk-download]"));
@@ -703,8 +864,8 @@
 
       function triggerSamePageDownload() {
         const link = document.createElement("a");
-        link.href = APK_URL;
-        link.download = APK_FILENAME;
+        link.href = currentRelease.downloadUrl;
+        link.download = currentRelease.fileName;
         link.style.display = "none";
         document.body.appendChild(link);
         link.click();
@@ -793,186 +954,3 @@
           const elapsed = now - startTime;
           const rawProgress = Math.min(elapsed / ANIMATION_DURATION_MS, 1);
           const eased = 1 - Math.pow(1 - rawProgress, 3);
-          const percent = Math.round(eased * 100);
-
-          downloadButtons.forEach((btn) => setButtonState(btn, "loading", percent));
-
-          if (rawProgress < 1) {
-            requestAnimationFrame(step);
-          } else {
-            downloadButtons.forEach((btn) => setButtonState(btn, "done", 100));
-
-            resetTimer = setTimeout(() => {
-              downloadButtons.forEach((btn) => setButtonState(btn, "idle", 0));
-              isDownloading = false;
-            }, RESET_DELAY_MS);
-          }
-        }
-
-        requestAnimationFrame(step);
-      }
-
-      downloadButtons.forEach((btn) => {
-        btn.addEventListener("click", handleDownloadClick);
-      });
-
-      // 2. Interactive App Preview Tabs
-      const previewTabs = Array.from(document.querySelectorAll("[data-preview-tab]"));
-      const previewPanels = Array.from(document.querySelectorAll("[data-preview-panel]"));
-
-      previewTabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const target = tab.dataset.previewTab;
-
-          previewTabs.forEach((item) => {
-            const active = item.dataset.previewTab === target;
-            item.setAttribute("aria-selected", String(active));
-            item.classList.toggle("border-cyan-500/40", active);
-            item.classList.toggle("bg-cyan-500/10", active);
-            item.classList.toggle("border-[#1E2333]", !active);
-            item.classList.toggle("bg-[#0B0E14]/60", !active);
-          });
-
-          previewPanels.forEach((panel) => {
-            panel.classList.toggle("hidden", panel.dataset.previewPanel !== target);
-          });
-        });
-      });
-
-      // 3. Modals (QR Code, Privacy Policy, Terms of Service)
-      const qrContainer = document.getElementById("qr-code-container");
-      let qrGenerated = false;
-
-      function renderQrCode() {
-        if (qrGenerated || !qrContainer) return;
-        if (typeof window.qrcode === "function") {
-          const qr = window.qrcode(0, "M");
-          qr.addData(APK_URL);
-          qr.make();
-          qrContainer.innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
-          const svg = qrContainer.querySelector("svg");
-          if (svg) {
-            svg.setAttribute("class", "w-full h-full");
-          }
-          qrGenerated = true;
-        } else {
-          qrContainer.innerHTML =
-            '<p class="text-xs text-gray-700 px-3">QR generator unavailable offline. Use the Copy Link button below.</p>';
-        }
-      }
-
-      function openModal(modalId) {
-        const modal = document.getElementById(modalId);
-        if (!modal) return;
-        if (modalId === "qr-modal") renderQrCode();
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
-        document.body.style.overflow = "hidden";
-      }
-
-      function closeAllModals() {
-        document.querySelectorAll("[role='dialog']").forEach((modal) => {
-          modal.classList.add("hidden");
-          modal.classList.remove("flex");
-        });
-        document.body.style.overflow = "";
-      }
-
-      document.querySelectorAll("[data-open-modal]").forEach((trigger) => {
-        trigger.addEventListener("click", () => openModal(trigger.dataset.openModal));
-      });
-
-      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-        btn.addEventListener("click", closeAllModals);
-      });
-
-      document.querySelectorAll("[role='dialog']").forEach((modal) => {
-        modal.addEventListener("click", (e) => {
-          if (e.target === modal) closeAllModals();
-        });
-      });
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeAllModals();
-      });
-
-      // 4. Copy Direct APK Link in QR Modal
-      const copyBtn = document.getElementById("copy-apk-link-btn");
-      const copyText = document.getElementById("copy-apk-link-text");
-      if (copyBtn && copyText) {
-        copyBtn.addEventListener("click", async () => {
-          try {
-            await navigator.clipboard.writeText(APK_URL);
-            copyText.textContent = "Link Copied!";
-            setTimeout(() => {
-              copyText.textContent = "Copy Direct APK Link";
-            }, 2000);
-          } catch {
-            copyText.textContent = "Copy failed — use Download button";
-          }
-        });
-      }
-
-      // 5. Smooth Scroll Reveal & Scroll Progress Bar
-      const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
-      const scrollProgressBar = document.getElementById("scroll-progress-bar");
-      const siteHeader = document.getElementById("site-header");
-
-      if ("IntersectionObserver" in window) {
-        const revealObserver = new IntersectionObserver(
-          (entries, observer) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          {
-            threshold: 0.12,
-            rootMargin: "0px 0px -40px 0px",
-          }
-        );
-
-        revealEls.forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.95) {
-            el.classList.add("is-visible");
-          } else {
-            revealObserver.observe(el);
-          }
-        });
-      } else {
-        revealEls.forEach((el) => el.classList.add("is-visible"));
-      }
-
-      let scrollRafPending = false;
-      function updateScrollUI() {
-        scrollRafPending = false;
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        if (scrollProgressBar && maxScroll > 0) {
-          const pct = Math.min(Math.max((scrollTop / maxScroll) * 100, 0), 100);
-          scrollProgressBar.style.width = pct.toFixed(2) + "%";
-        }
-        if (siteHeader) {
-          siteHeader.classList.toggle("shadow-lg", scrollTop > 12);
-          siteHeader.classList.toggle("shadow-black/30", scrollTop > 12);
-        }
-      }
-
-      window.addEventListener(
-        "scroll",
-        () => {
-          if (!scrollRafPending) {
-            scrollRafPending = true;
-            requestAnimationFrame(updateScrollUI);
-          }
-        },
-        { passive: true }
-      );
-      updateScrollUI();
-    })();
-  </script>
-</body>
-</html>
