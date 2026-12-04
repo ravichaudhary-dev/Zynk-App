@@ -4,12 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zynk — Next-Gen Quantum-Secure Communication</title>
+  <meta name="description" content="Experience zero-latency messaging, autonomous voicemail audio drops, offline hybrid translation, and hardware-backed peer-to-peer security on Android." />
+  <meta name="theme-color" content="#0B0E14" />
+
+  <!-- Open Graph / Social Share -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Zynk — Next-Gen Quantum-Secure Communication" />
+  <meta property="og:description" content="Zero central telemetry. Pure client-side control. Download Zynk v1.0.0 APK for Android 8.0+." />
+  <meta property="og:image" content="assets/zynk-logo.png" />
+  <meta property="og:url" content="https://ravichaudhary-dev.github.io/Zynk-App-/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Zynk — Next-Gen Quantum-Secure Communication" />
+  <meta name="twitter:description" content="Zero-latency messaging, autonomous voicemail, biometric shield, and offline translation for Android." />
+  <meta name="twitter:image" content="assets/zynk-logo.png" />
+
+  <link rel="icon" type="image/png" href="assets/zynk-logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #0B0E14;
@@ -28,78 +49,446 @@
     .glass-card:hover {
       border-color: #2D3748;
     }
+    .download-btn {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .download-btn:disabled {
+      cursor: not-allowed;
+    }
+    .download-progress-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.42));
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .download-progress-bar-bottom {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 0%;
+      background: rgba(11, 14, 20, 0.55);
+      pointer-events: none;
+    }
+    @keyframes spin-smooth {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-smooth {
+      animation: spin-smooth 0.9s linear infinite;
+    }
+    @keyframes fade-slide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-slide {
+      animation: fade-slide 0.25s ease-out forwards;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] summary .faq-chevron {
+      transform: rotate(180deg);
+    }
+    @keyframes hero-enter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .hero-motion {
+      opacity: 0;
+      animation: hero-enter 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--hero-delay, 0ms);
+    }
+    @keyframes ambient-float {
+      0%, 100% {
+        transform: translate(-50%, 0px) scale(1);
+      }
+      50% {
+        transform: translate(-50%, 14px) scale(1.04);
+      }
+    }
+    .ambient-glow-top {
+      animation: ambient-float 10s ease-in-out infinite;
+    }
+    .js-motion [data-reveal] {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition:
+        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    .js-motion [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .hero-motion,
+      .ambient-glow-top {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .js-motion [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
   </style>
+  <script>
+    document.documentElement.classList.add("js-motion");
+  </script>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
+<body class="min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black relative overflow-x-hidden">
+
+  <!-- TOP SCROLL PROGRESS BAR -->
+  <div aria-hidden="true" class="fixed top-0 left-0 right-0 h-[2px] z-[60] pointer-events-none bg-transparent">
+    <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-teal-400 to-emerald-400 transition-[width] duration-75 ease-out"></div>
+  </div>
+
+  <!-- AMBIENT BACKGROUND GLOW -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div class="ambient-glow-top absolute -top-40 left-1/2 -translate-x-1/2 w-[780px] h-[440px] rounded-full bg-gradient-to-tr from-cyan-500/15 via-emerald-500/10 to-transparent blur-3xl"></div>
+    <div class="absolute top-[45%] -right-40 w-[420px] h-[420px] rounded-full bg-emerald-500/5 blur-3xl"></div>
+  </div>
 
   <!-- NAVBAR -->
-  <header class="border-b border-[#1E2333] sticky top-0 z-50 backdrop-blur-md bg-[#0B0E14]/80">
-    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center font-extrabold text-black text-xl shadow-lg shadow-cyan-500/20">
-          Z
-        </div>
+  <header id="site-header" class="border-b border-[#1E2333] sticky top-0 z-50 backdrop-blur-md bg-[#0B0E14]/80 transition-shadow duration-300">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 shrink-0">
+        <img src="assets/zynk-logo.png"
+             alt="Zynk Logo"
+             class="w-10 h-10 object-contain drop-shadow-[0_0_12px_rgba(6,182,212,0.35)]" />
         <span class="text-2xl font-bold tracking-wider text-white">Z Y N K</span>
-      </div>
-
-      <a href="https://github.com/ravichaudhary-dev/Zynk-App-/releases/download/v1.0.0/app-release.apk" 
-         target="_blank"
-         rel="noopener noreferrer"
-         class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 text-black font-semibold text-sm hover:opacity-90 transition glow-emerald">
-        <i data-lucide="download" class="w-4 h-4"></i> Download v1.0.0
       </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-400">
+        <a href="#preview" class="hover:text-white transition">Preview</a>
+        <a href="#features" class="hover:text-white transition">Features</a>
+        <a href="#install-guide" class="hover:text-white transition">Install Guide</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <!-- Mobile compact header download button -->
+        <button type="button"
+                data-apk-download
+                data-variant="mobile-header"
+                aria-label="Download Zynk APK v1.0.0"
+                class="download-btn sm:hidden inline-flex items-center justify-center gap-1.5 min-w-[116px] px-3.5 py-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 text-black font-semibold text-xs hover:opacity-90 transition glow-emerald">
+          <span class="download-progress-fill opacity-0" data-progress-fill></span>
+          <span class="download-progress-bar-bottom opacity-0" data-progress-bar></span>
+          <span class="relative z-10 inline-flex items-center gap-1.5" data-btn-idle>
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Get APK</span>
+          </span>
+          <span class="relative z-10 hidden items-center gap-1.5" data-btn-loading>
+            <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin-smooth"></i>
+            <span data-progress-text>0%</span>
+          </span>
+          <span class="relative z-10 hidden items-center gap-1.5" data-btn-done>
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            <span>Started</span>
+          </span>
+        </button>
+
+        <!-- Desktop / Tablet header download button -->
+        <button type="button"
+                data-apk-download
+                data-variant="header"
+                aria-label="Download Zynk APK v1.0.0"
+                class="download-btn hidden sm:inline-flex items-center justify-center gap-2 min-w-[172px] px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 text-black font-semibold text-sm hover:opacity-90 transition glow-emerald">
+          <span class="download-progress-fill opacity-0" data-progress-fill></span>
+          <span class="download-progress-bar-bottom opacity-0" data-progress-bar></span>
+          <span class="relative z-10 inline-flex items-center gap-2" data-btn-idle>
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download v1.0.0</span>
+          </span>
+          <span class="relative z-10 hidden items-center gap-2" data-btn-loading>
+            <i data-lucide="loader-2" class="w-4 h-4 animate-spin-smooth"></i>
+            <span data-progress-text>Downloading 0%</span>
+          </span>
+          <span class="relative z-10 hidden items-center gap-2" data-btn-done>
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Download Started</span>
+          </span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
+  <!-- MAIN CONTENT -->
   <main class="flex-1">
-    <section class="max-w-5xl mx-auto px-6 pt-20 pb-16 text-center">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-emerald-400 text-xs font-semibold uppercase tracking-widest mb-6">
+    <!-- HERO SECTION -->
+    <section class="max-w-5xl mx-auto px-6 pt-20 pb-14 text-center">
+      <div class="hero-motion inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-emerald-400 text-xs font-semibold uppercase tracking-widest mb-6" style="--hero-delay: 0ms">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Version 1.0 (Official Build) Available
       </div>
 
-      <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight max-w-4xl mx-auto">
+      <h1 class="hero-motion text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight max-w-4xl mx-auto" style="--hero-delay: 90ms">
         Next-Gen Quantum-Secure <br class="hidden sm:inline" />
         <span class="bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">
           Private Communication
         </span>
       </h1>
 
-      <p class="mt-6 text-gray-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+      <p class="hero-motion mt-6 text-gray-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed" style="--hero-delay: 180ms">
         Experience zero-latency messaging, autonomous voicemail audio drops, offline translation, and peer-to-peer security built from the ground up.
       </p>
 
       <!-- Primary CTA -->
-      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="https://github.com/ravichaudhary-dev/Zynk-App-/releases/download/v1.0.0/app-release.apk"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-500 text-black font-bold text-base hover:scale-[1.02] active:scale-[0.98] transition shadow-xl glow-emerald">
-          <i data-lucide="download" class="w-5 h-5"></i>
-          <span>Download Zynk APK</span>
-          <span class="text-xs px-2 py-0.5 rounded bg-black/20 text-black font-medium">345 MB</span>
-        </a>
+      <div class="hero-motion mt-10 flex flex-col sm:flex-row items-center justify-center gap-4" style="--hero-delay: 260ms">
+        <button type="button"
+                data-apk-download
+                data-variant="hero"
+                aria-label="Download Zynk APK (345 MB)"
+                class="download-btn w-full sm:w-auto sm:min-w-[305px] inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-500 text-black font-bold text-base hover:scale-[1.02] active:scale-[0.98] disabled:hover:scale-100 transition shadow-xl glow-emerald">
+          <span class="download-progress-fill opacity-0" data-progress-fill></span>
+          <span class="download-progress-bar-bottom opacity-0" data-progress-bar></span>
+          <span class="relative z-10 inline-flex items-center justify-center gap-3" data-btn-idle>
+            <i data-lucide="download" class="w-5 h-5"></i>
+            <span>Download Zynk APK</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-black/20 text-black font-medium">345 MB</span>
+          </span>
+          <span class="relative z-10 hidden items-center justify-center gap-3" data-btn-loading>
+            <i data-lucide="loader-2" class="w-5 h-5 animate-spin-smooth"></i>
+            <span data-progress-text>Starting Download... 0%</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-black/20 text-black font-medium tabular-nums" data-progress-badge>0%</span>
+          </span>
+          <span class="relative z-10 hidden items-center justify-center gap-3" data-btn-done>
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            <span>Download Started</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-black/20 text-black font-medium">app-release.apk</span>
+          </span>
+        </button>
 
         <a href="#install-guide" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl glass-card text-gray-300 hover:text-white hover:bg-[#1E2333]/50 transition text-base font-semibold">
           <i data-lucide="help-circle" class="w-5 h-5 text-gray-400"></i> How to Install
         </a>
       </div>
 
-      <div class="mt-6 text-xs text-gray-500 flex items-center justify-center gap-6">
+      <div class="hero-motion mt-6 text-xs text-gray-500 flex flex-wrap items-center justify-center gap-x-6 gap-y-2" style="--hero-delay: 340ms">
         <span class="inline-flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> Verified Safe Binary</span>
         <span class="inline-flex items-center gap-1.5"><i data-lucide="smartphone" class="w-4 h-4 text-cyan-400"></i> Android 8.0+ Ready</span>
+        <button type="button"
+                data-open-modal="qr-modal"
+                class="inline-flex items-center gap-1.5 text-gray-400 hover:text-cyan-400 transition cursor-pointer">
+          <i data-lucide="qr-code" class="w-4 h-4 text-teal-400"></i> Scan QR for Mobile
+        </button>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE APP PREVIEW SHOWCASE -->
+    <section id="preview" class="max-w-5xl mx-auto px-6 py-12">
+      <div data-reveal class="rounded-3xl glass-card p-6 sm:p-10 glow-cyan">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left: Feature Switcher Controls -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Interactive App Preview
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
+              Built for Zero-Trace Speed &amp; Control
+            </h2>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Explore how Zynk protects every conversation on-device without cloud tracking or metadata leaks.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2" role="tablist" aria-label="App Preview Tabs">
+              <button type="button"
+                      role="tab"
+                      aria-selected="true"
+                      data-preview-tab="chat"
+                      class="preview-tab text-left p-3.5 rounded-2xl border border-cyan-500/40 bg-cyan-500/10 transition cursor-pointer">
+                <div class="flex items-center gap-2.5 text-sm font-semibold text-white">
+                  <i data-lucide="message-square-lock" class="w-4 h-4 text-cyan-400"></i>
+                  <span>P2P Messaging</span>
+                </div>
+                <p class="text-xs text-gray-400 mt-1">Zero-latency encrypted chats</p>
+              </button>
+
+              <button type="button"
+                      role="tab"
+                      aria-selected="false"
+                      data-preview-tab="voicemail"
+                      class="preview-tab text-left p-3.5 rounded-2xl border border-[#1E2333] bg-[#0B0E14]/60 hover:border-[#2D3748] transition cursor-pointer">
+                <div class="flex items-center gap-2.5 text-sm font-semibold text-white">
+                  <i data-lucide="phone-missed" class="w-4 h-4 text-emerald-400"></i>
+                  <span>Auto Voicemail</span>
+                </div>
+                <p class="text-xs text-gray-400 mt-1">Missed-call voice drops</p>
+              </button>
+
+              <button type="button"
+                      role="tab"
+                      aria-selected="false"
+                      data-preview-tab="shield"
+                      class="preview-tab text-left p-3.5 rounded-2xl border border-[#1E2333] bg-[#0B0E14]/60 hover:border-[#2D3748] transition cursor-pointer">
+                <div class="flex items-center gap-2.5 text-sm font-semibold text-white">
+                  <i data-lucide="fingerprint" class="w-4 h-4 text-teal-400"></i>
+                  <span>Biometric Shield</span>
+                </div>
+                <p class="text-xs text-gray-400 mt-1">App &amp; switcher privacy lock</p>
+              </button>
+
+              <button type="button"
+                      role="tab"
+                      aria-selected="false"
+                      data-preview-tab="translate"
+                      class="preview-tab text-left p-3.5 rounded-2xl border border-[#1E2333] bg-[#0B0E14]/60 hover:border-[#2D3748] transition cursor-pointer">
+                <div class="flex items-center gap-2.5 text-sm font-semibold text-white">
+                  <i data-lucide="languages" class="w-4 h-4 text-purple-400"></i>
+                  <span>Offline Translate</span>
+                </div>
+                <p class="text-xs text-gray-400 mt-1">Local Room DB caching</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Phone Frame -->
+          <div class="lg:col-span-6 flex justify-center">
+            <div class="w-full max-w-[300px] rounded-[2.25rem] border-[6px] border-[#1E2333] bg-[#0B0E14] p-4 shadow-2xl relative">
+              <!-- Phone Notch / Status -->
+              <div class="flex items-center justify-between text-[10px] text-gray-500 px-2 pb-3 border-b border-[#1E2333]">
+                <span class="font-semibold text-gray-300">9:41</span>
+                <div class="w-16 h-3.5 rounded-full bg-[#121622] border border-[#1E2333]"></div>
+                <span class="inline-flex items-center gap-1 text-emerald-400 font-medium">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> P2P
+                </span>
+              </div>
+
+              <!-- Preview Panel: Chat -->
+              <div data-preview-panel="chat" class="pt-4 space-y-3 min-h-[275px] animate-fade-slide">
+                <div class="flex items-center justify-between pb-2">
+                  <div class="flex items-center gap-2">
+                    <img src="assets/zynk-logo.png" alt="" class="w-6 h-6 object-contain" />
+                    <div>
+                      <p class="text-xs font-bold text-white">Aarav (Verified)</p>
+                      <p class="text-[10px] text-emerald-400">Quantum Session Active</p>
+                    </div>
+                  </div>
+                  <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                </div>
+                <div class="p-3 rounded-2xl rounded-tl-sm bg-[#121622] border border-[#1E2333] text-xs text-gray-300 max-w-[85%]">
+                  Keys rotated locally. Zero server relay enabled.
+                </div>
+                <div class="p-3 rounded-2xl rounded-tr-sm bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 border border-emerald-500/30 text-xs text-white ml-auto max-w-[85%]">
+                  Perfect! Sending the release build notes directly now.
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#121622]/70 border border-[#1E2333] flex items-center justify-between text-[11px] text-gray-400 mt-4">
+                  <span>End-to-End Ephemeral</span>
+                  <span class="text-cyan-400 font-semibold">0 ms telemetry</span>
+                </div>
+              </div>
+
+              <!-- Preview Panel: Voicemail -->
+              <div data-preview-panel="voicemail" class="hidden pt-4 space-y-3 min-h-[275px] animate-fade-slide">
+                <div class="p-3 rounded-2xl bg-[#121622] border border-cyan-500/20 flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="phone-missed" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-white">Missed Call Handled</p>
+                    <p class="text-[10px] text-gray-400">Synthesized greeting played</p>
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-[#121622] border border-[#1E2333] space-y-2.5">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="text-white font-semibold">Voice Note Drop</span>
+                    <span class="text-emerald-400 font-mono">0:18</span>
+                  </div>
+                  <div class="flex items-center gap-1 h-7">
+                    <span class="w-1 bg-cyan-400 rounded-full h-3"></span>
+                    <span class="w-1 bg-cyan-400 rounded-full h-5"></span>
+                    <span class="w-1 bg-emerald-400 rounded-full h-7"></span>
+                    <span class="w-1 bg-emerald-400 rounded-full h-4"></span>
+                    <span class="w-1 bg-cyan-400 rounded-full h-6"></span>
+                    <span class="w-1 bg-teal-400 rounded-full h-3"></span>
+                    <span class="w-1 bg-emerald-400 rounded-full h-6"></span>
+                    <span class="w-1 bg-cyan-400 rounded-full h-4"></span>
+                    <span class="w-1 bg-gray-600 rounded-full h-2"></span>
+                    <span class="w-1 bg-gray-600 rounded-full h-3"></span>
+                    <span class="w-1 bg-gray-600 rounded-full h-2"></span>
+                  </div>
+                  <p class="text-[11px] text-gray-400">Saved locally on device with zero cloud upload.</p>
+                </div>
+              </div>
+
+              <!-- Preview Panel: Shield -->
+              <div data-preview-panel="shield" class="hidden pt-6 space-y-4 min-h-[275px] text-center animate-fade-slide">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                  <i data-lucide="fingerprint" class="w-8 h-8"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-white">Biometric Screen Shield</p>
+                  <p class="text-xs text-gray-400 mt-1">App switcher preview blanked automatically</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[#121622] border border-[#1E2333] text-left space-y-2 text-[11px]">
+                  <div class="flex items-center justify-between text-gray-300">
+                    <span>Hardware Keystore Lock</span>
+                    <span class="text-emerald-400 font-semibold">Active</span>
+                  </div>
+                  <div class="flex items-center justify-between text-gray-300">
+                    <span>Task Switcher Blanking</span>
+                    <span class="text-emerald-400 font-semibold">Protected</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Preview Panel: Translate -->
+              <div data-preview-panel="translate" class="hidden pt-4 space-y-3 min-h-[275px] animate-fade-slide">
+                <div class="flex items-center justify-between text-[11px] px-1">
+                  <span class="px-2.5 py-1 rounded-lg bg-[#121622] border border-[#1E2333] text-gray-300">English</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-purple-400"></i>
+                  <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-300 font-semibold">Hindi (Offline)</span>
+                </div>
+                <div class="p-3 rounded-2xl bg-[#121622] border border-[#1E2333] text-xs text-gray-400">
+                  "Meeting starts in 10 minutes."
+                </div>
+                <div class="p-3 rounded-2xl bg-purple-500/10 border border-purple-500/25 text-xs text-white">
+                  "मीटिंग 10 मिनट में शुरू होगी।"
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#121622] border border-[#1E2333] flex items-center justify-between text-[11px] text-gray-400">
+                  <span>Local Room DB Cache</span>
+                  <span class="text-emerald-400 font-semibold">Offline Ready</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- KEY FEATURES GRID -->
-    <section class="max-w-6xl mx-auto px-6 py-16">
-      <div class="text-center mb-12">
+    <section id="features" class="max-w-6xl mx-auto px-6 py-16">
+      <div data-reveal class="text-center mb-12">
         <h2 class="text-2xl sm:text-3xl font-bold text-white">Engineered for Uncompromising Privacy</h2>
         <p class="text-gray-400 text-sm mt-2">Zero central telemetry. Pure client-side control.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-8 rounded-3xl glass-card transition hover:-translate-y-1">
+        <div data-reveal style="--reveal-delay: 0ms" class="p-8 rounded-3xl glass-card transition hover:-translate-y-1">
           <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-6">
             <i data-lucide="phone-missed" class="w-6 h-6"></i>
           </div>
@@ -109,7 +498,7 @@
           </p>
         </div>
 
-        <div class="p-8 rounded-3xl glass-card transition hover:-translate-y-1">
+        <div data-reveal style="--reveal-delay: 110ms" class="p-8 rounded-3xl glass-card transition hover:-translate-y-1">
           <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-6">
             <i data-lucide="lock" class="w-6 h-6"></i>
           </div>
@@ -119,7 +508,7 @@
           </p>
         </div>
 
-        <div class="p-8 rounded-3xl glass-card transition hover:-translate-y-1">
+        <div data-reveal style="--reveal-delay: 220ms" class="p-8 rounded-3xl glass-card transition hover:-translate-y-1">
           <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mb-6">
             <i data-lucide="languages" class="w-6 h-6"></i>
           </div>
@@ -132,29 +521,79 @@
     </section>
 
     <!-- INSTALLATION GUIDE -->
-    <section id="install-guide" class="max-w-4xl mx-auto px-6 py-16">
-      <div class="p-8 sm:p-12 rounded-3xl glass-card border-[#1E2333]">
+    <section id="install-guide" class="max-w-4xl mx-auto px-6 py-14">
+      <div data-reveal class="p-8 sm:p-12 rounded-3xl glass-card border-[#1E2333]">
         <h2 class="text-2xl font-bold text-white text-center mb-8">How to Install Zynk on Android</h2>
-        
+
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left">
-          <div class="space-y-3">
+          <div data-reveal style="--reveal-delay: 80ms" class="space-y-3">
             <div class="w-9 h-9 rounded-full bg-cyan-500/20 text-cyan-400 font-bold flex items-center justify-center text-sm mx-auto sm:mx-0">1</div>
             <h4 class="font-semibold text-white">Download the APK</h4>
             <p class="text-gray-400 text-xs leading-relaxed">Tap the direct download button above to get the official release build directly from GitHub.</p>
           </div>
 
-          <div class="space-y-3">
+          <div data-reveal style="--reveal-delay: 180ms" class="space-y-3">
             <div class="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-sm mx-auto sm:mx-0">2</div>
             <h4 class="font-semibold text-white">Allow Installation</h4>
             <p class="text-gray-400 text-xs leading-relaxed">When prompted by Chrome or your browser, enable "Install unknown apps" in Settings.</p>
           </div>
 
-          <div class="space-y-3">
+          <div data-reveal style="--reveal-delay: 280ms" class="space-y-3">
             <div class="w-9 h-9 rounded-full bg-teal-500/20 text-teal-400 font-bold flex items-center justify-center text-sm mx-auto sm:mx-0">3</div>
-            <h4 class="font-semibold text-white">Open & Communicate</h4>
+            <h4 class="font-semibold text-white">Open &amp; Communicate</h4>
             <p class="text-gray-400 text-xs leading-relaxed">Launch Zynk, verify your device, and enjoy zero-trace private conversations.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="max-w-4xl mx-auto px-6 py-12 pb-20">
+      <div data-reveal class="text-center mb-8">
+        <h2 class="text-2xl font-bold text-white">Frequently Asked Questions</h2>
+        <p class="text-gray-400 text-sm mt-2">Quick answers before you install v1.0.0</p>
+      </div>
+
+      <div class="space-y-3">
+        <details data-reveal style="--reveal-delay: 0ms" class="group rounded-2xl glass-card p-5 transition">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-white text-sm sm:text-base">
+            <span>Why does Android ask for "Install unknown apps" permission?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-gray-400 transition-transform duration-200 shrink-0"></i>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-gray-400 leading-relaxed">
+            Because Zynk is distributed directly via GitHub Releases rather than the Play Store, Android asks you once to allow your browser to install the APK package. You can disable that permission again right after installation.
+          </p>
+        </details>
+
+        <details data-reveal style="--reveal-delay: 80ms" class="group rounded-2xl glass-card p-5 transition">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-white text-sm sm:text-base">
+            <span>Does Zynk collect analytics or store chats on central servers?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-gray-400 transition-transform duration-200 shrink-0"></i>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-gray-400 leading-relaxed">
+            No. Zynk is engineered with zero central telemetry. Messages, biometric lock state, and cached translation packs remain client-side under your control.
+          </p>
+        </details>
+
+        <details data-reveal style="--reveal-delay: 160ms" class="group rounded-2xl glass-card p-5 transition">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-white text-sm sm:text-base">
+            <span>How does Offline Hybrid Translation work without internet?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-gray-400 transition-transform duration-200 shrink-0"></i>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-gray-400 leading-relaxed">
+            Zynk caches language packs and translated phrases locally using an on-device Room DB and local fallback models so cross-border conversations keep working even when your connection drops.
+          </p>
+        </details>
+
+        <details data-reveal style="--reveal-delay: 240ms" class="group rounded-2xl glass-card p-5 transition">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-white text-sm sm:text-base">
+            <span>Which Android versions are supported?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-gray-400 transition-transform duration-200 shrink-0"></i>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-gray-400 leading-relaxed">
+            Zynk v1.0.0 (345 MB) supports Android 8.0 (Oreo) and newer devices. Future updates are published on the official GitHub Releases page.
+          </p>
+        </details>
       </div>
     </section>
   </main>
@@ -164,15 +603,376 @@
     <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <p>© 2026 Zynk Inc. All rights reserved.</p>
       <div class="flex items-center gap-6">
-        <a href="https://github.com/ravichaudhary-dev/Zynk-App-/releases" target="_blank" class="hover:text-gray-300 transition">Changelog</a>
-        <a href="#" class="hover:text-gray-300 transition">Privacy Policy</a>
-        <a href="#" class="hover:text-gray-300 transition">Terms of Service</a>
+        <a href="https://github.com/ravichaudhary-dev/Zynk-App-/releases" target="_blank" rel="noopener noreferrer" class="hover:text-gray-300 transition">Changelog</a>
+        <button type="button" data-open-modal="privacy-modal" class="hover:text-gray-300 transition cursor-pointer">Privacy Policy</button>
+        <button type="button" data-open-modal="terms-modal" class="hover:text-gray-300 transition cursor-pointer">Terms of Service</button>
       </div>
     </div>
   </footer>
 
+  <!-- QR CODE MODAL -->
+  <div id="qr-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="qr-modal-title"
+       class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-3xl glass-card p-6 text-center relative animate-fade-slide">
+      <button type="button"
+              data-close-modal
+              aria-label="Close QR modal"
+              class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#1E2333] text-gray-400 hover:text-white flex items-center justify-center transition cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="w-10 h-10 mx-auto rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-3">
+        <i data-lucide="qr-code" class="w-5 h-5"></i>
+      </div>
+      <h3 id="qr-modal-title" class="text-lg font-bold text-white">Download on Your Phone</h3>
+      <p class="text-xs text-gray-400 mt-1">Scan with your Android camera to download <span class="text-gray-200 font-medium">app-release.apk</span></p>
+
+      <div id="qr-code-container" class="my-5 mx-auto w-48 h-48 rounded-2xl bg-white p-3 flex items-center justify-center shadow-lg"></div>
+
+      <button type="button"
+              id="copy-apk-link-btn"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1E2333] hover:bg-[#283044] text-gray-200 text-xs font-semibold transition cursor-pointer">
+        <i data-lucide="copy" class="w-3.5 h-3.5 text-cyan-400"></i>
+        <span id="copy-apk-link-text">Copy Direct APK Link</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PRIVACY POLICY MODAL -->
+  <div id="privacy-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="privacy-modal-title"
+       class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl glass-card p-6 sm:p-8 relative animate-fade-slide max-h-[85vh] overflow-y-auto">
+      <button type="button"
+              data-close-modal
+              aria-label="Close Privacy Policy"
+              class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#1E2333] text-gray-400 hover:text-white flex items-center justify-center transition cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <h3 id="privacy-modal-title" class="text-xl font-bold text-white mb-3">Privacy Policy</h3>
+      <div class="space-y-3 text-xs sm:text-sm text-gray-400 leading-relaxed">
+        <p><strong class="text-gray-200">Zero Central Telemetry:</strong> Zynk is designed around pure client-side control. Neither this website nor the Zynk Android app tracks behavioral analytics or harvests user profiles.</p>
+        <p><strong class="text-gray-200">On-Device Storage:</strong> Messages, automated voicemail audio drops, biometric lock preferences, and Room DB translation caches remain on your Android device.</p>
+        <p><strong class="text-gray-200">Distribution:</strong> Official APK builds are hosted via GitHub Releases. Clicking download fetches the release asset directly in your browser without third-party ad trackers.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TERMS OF SERVICE MODAL -->
+  <div id="terms-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="terms-modal-title"
+       class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl glass-card p-6 sm:p-8 relative animate-fade-slide max-h-[85vh] overflow-y-auto">
+      <button type="button"
+              data-close-modal
+              aria-label="Close Terms of Service"
+              class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#1E2333] text-gray-400 hover:text-white flex items-center justify-center transition cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <h3 id="terms-modal-title" class="text-xl font-bold text-white mb-3">Terms of Service</h3>
+      <div class="space-y-3 text-xs sm:text-sm text-gray-400 leading-relaxed">
+        <p><strong class="text-gray-200">Official Build Usage:</strong> Zynk v1.0.0 is provided for personal and lawful peer-to-peer communication on Android 8.0+ devices.</p>
+        <p><strong class="text-gray-200">Client Responsibility:</strong> Because Zynk operates without central account recovery servers, you are responsible for maintaining access to your device and local backups.</p>
+        <p><strong class="text-gray-200">Updates &amp; Releases:</strong> New builds, fixes, and release notes are published exclusively on the official GitHub Releases repository.</p>
+      </div>
+    </div>
+  </div>
+
   <script>
     lucide.createIcons();
+
+    (function () {
+      const APK_URL = "https://github.com/ravichaudhary-dev/Zynk-App-/releases/download/v1.0.0/app-release.apk";
+      const APK_FILENAME = "app-release.apk";
+      const ANIMATION_DURATION_MS = 2000;
+      const RESET_DELAY_MS = 2800;
+
+      // 1. Same-page APK download with synchronized button progress animation
+      const downloadButtons = Array.from(document.querySelectorAll("[data-apk-download]"));
+      let isDownloading = false;
+      let resetTimer = null;
+
+      function triggerSamePageDownload() {
+        const link = document.createElement("a");
+        link.href = APK_URL;
+        link.download = APK_FILENAME;
+        link.style.display = "none";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      function setButtonState(btn, state, percent = 0) {
+        const idleEl = btn.querySelector("[data-btn-idle]");
+        const loadingEl = btn.querySelector("[data-btn-loading]");
+        const doneEl = btn.querySelector("[data-btn-done]");
+        const fillEl = btn.querySelector("[data-progress-fill]");
+        const barEl = btn.querySelector("[data-progress-bar]");
+        const textEl = btn.querySelector("[data-progress-text]");
+        const badgeEl = btn.querySelector("[data-progress-badge]");
+        const variant = btn.dataset.variant;
+
+        if (state === "loading") {
+          btn.disabled = true;
+          btn.setAttribute("aria-busy", "true");
+          idleEl.classList.add("hidden");
+          idleEl.classList.remove("inline-flex");
+          doneEl.classList.add("hidden");
+          doneEl.classList.remove("inline-flex");
+          loadingEl.classList.remove("hidden");
+          loadingEl.classList.add("inline-flex");
+
+          fillEl.classList.remove("opacity-0");
+          barEl.classList.remove("opacity-0");
+          fillEl.style.width = percent + "%";
+          barEl.style.width = percent + "%";
+
+          if (variant === "mobile-header") {
+            textEl.textContent = percent + "%";
+          } else if (variant === "header") {
+            textEl.textContent = "Downloading " + percent + "%";
+          } else {
+            textEl.textContent = "Preparing APK...";
+            if (badgeEl) badgeEl.textContent = percent + "%";
+          }
+        } else if (state === "done") {
+          btn.disabled = true;
+          btn.setAttribute("aria-busy", "false");
+          idleEl.classList.add("hidden");
+          idleEl.classList.remove("inline-flex");
+          loadingEl.classList.add("hidden");
+          loadingEl.classList.remove("inline-flex");
+          doneEl.classList.remove("hidden");
+          doneEl.classList.add("inline-flex");
+
+          fillEl.style.width = "100%";
+          barEl.style.width = "100%";
+          fillEl.classList.add("opacity-0");
+          barEl.classList.add("opacity-0");
+        } else {
+          btn.disabled = false;
+          btn.removeAttribute("aria-busy");
+          loadingEl.classList.add("hidden");
+          loadingEl.classList.remove("inline-flex");
+          doneEl.classList.add("hidden");
+          doneEl.classList.remove("inline-flex");
+          idleEl.classList.remove("hidden");
+          idleEl.classList.add("inline-flex");
+
+          fillEl.style.width = "0%";
+          barEl.style.width = "0%";
+          fillEl.classList.add("opacity-0");
+          barEl.classList.add("opacity-0");
+        }
+      }
+
+      function handleDownloadClick(event) {
+        event.preventDefault();
+        if (isDownloading) return;
+
+        isDownloading = true;
+        if (resetTimer) {
+          clearTimeout(resetTimer);
+          resetTimer = null;
+        }
+
+        triggerSamePageDownload();
+
+        const startTime = performance.now();
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const rawProgress = Math.min(elapsed / ANIMATION_DURATION_MS, 1);
+          const eased = 1 - Math.pow(1 - rawProgress, 3);
+          const percent = Math.round(eased * 100);
+
+          downloadButtons.forEach((btn) => setButtonState(btn, "loading", percent));
+
+          if (rawProgress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            downloadButtons.forEach((btn) => setButtonState(btn, "done", 100));
+
+            resetTimer = setTimeout(() => {
+              downloadButtons.forEach((btn) => setButtonState(btn, "idle", 0));
+              isDownloading = false;
+            }, RESET_DELAY_MS);
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      downloadButtons.forEach((btn) => {
+        btn.addEventListener("click", handleDownloadClick);
+      });
+
+      // 2. Interactive App Preview Tabs
+      const previewTabs = Array.from(document.querySelectorAll("[data-preview-tab]"));
+      const previewPanels = Array.from(document.querySelectorAll("[data-preview-panel]"));
+
+      previewTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.previewTab;
+
+          previewTabs.forEach((item) => {
+            const active = item.dataset.previewTab === target;
+            item.setAttribute("aria-selected", String(active));
+            item.classList.toggle("border-cyan-500/40", active);
+            item.classList.toggle("bg-cyan-500/10", active);
+            item.classList.toggle("border-[#1E2333]", !active);
+            item.classList.toggle("bg-[#0B0E14]/60", !active);
+          });
+
+          previewPanels.forEach((panel) => {
+            panel.classList.toggle("hidden", panel.dataset.previewPanel !== target);
+          });
+        });
+      });
+
+      // 3. Modals (QR Code, Privacy Policy, Terms of Service)
+      const qrContainer = document.getElementById("qr-code-container");
+      let qrGenerated = false;
+
+      function renderQrCode() {
+        if (qrGenerated || !qrContainer) return;
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData(APK_URL);
+          qr.make();
+          qrContainer.innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
+          const svg = qrContainer.querySelector("svg");
+          if (svg) {
+            svg.setAttribute("class", "w-full h-full");
+          }
+          qrGenerated = true;
+        } else {
+          qrContainer.innerHTML =
+            '<p class="text-xs text-gray-700 px-3">QR generator unavailable offline. Use the Copy Link button below.</p>';
+        }
+      }
+
+      function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        if (modalId === "qr-modal") renderQrCode();
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll("[role='dialog']").forEach((modal) => {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        });
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-open-modal]").forEach((trigger) => {
+        trigger.addEventListener("click", () => openModal(trigger.dataset.openModal));
+      });
+
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", closeAllModals);
+      });
+
+      document.querySelectorAll("[role='dialog']").forEach((modal) => {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeAllModals();
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAllModals();
+      });
+
+      // 4. Copy Direct APK Link in QR Modal
+      const copyBtn = document.getElementById("copy-apk-link-btn");
+      const copyText = document.getElementById("copy-apk-link-text");
+      if (copyBtn && copyText) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(APK_URL);
+            copyText.textContent = "Link Copied!";
+            setTimeout(() => {
+              copyText.textContent = "Copy Direct APK Link";
+            }, 2000);
+          } catch {
+            copyText.textContent = "Copy failed — use Download button";
+          }
+        });
+      }
+
+      // 5. Smooth Scroll Reveal & Scroll Progress Bar
+      const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
+      const scrollProgressBar = document.getElementById("scroll-progress-bar");
+      const siteHeader = document.getElementById("site-header");
+
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px",
+          }
+        );
+
+        revealEls.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.95) {
+            el.classList.add("is-visible");
+          } else {
+            revealObserver.observe(el);
+          }
+        });
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      let scrollRafPending = false;
+      function updateScrollUI() {
+        scrollRafPending = false;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollProgressBar && maxScroll > 0) {
+          const pct = Math.min(Math.max((scrollTop / maxScroll) * 100, 0), 100);
+          scrollProgressBar.style.width = pct.toFixed(2) + "%";
+        }
+        if (siteHeader) {
+          siteHeader.classList.toggle("shadow-lg", scrollTop > 12);
+          siteHeader.classList.toggle("shadow-black/30", scrollTop > 12);
+        }
+      }
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!scrollRafPending) {
+            scrollRafPending = true;
+            requestAnimationFrame(updateScrollUI);
+          }
+        },
+        { passive: true }
+      );
+      updateScrollUI();
+    })();
   </script>
 </body>
 </html>
